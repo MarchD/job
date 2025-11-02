@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Job Readiness Survey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .question-container {
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .question {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 30px;
+            min-height: 60px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: #4ade80;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(74, 222, 128, 0.4);
+        }
+
+        .no-btn {
+            background: #f87171;
+            color: white;
+        }
+
+        .no-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(248, 113, 113, 0.4);
+        }
+
+        .warning {
+            color: #dc2626;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .progress {
+            margin-top: 30px;
+            color: #667eea;
+            font-size: 16px;
+        }
+
+        .celebration {
+            text-align: center;
+            display: none;
+        }
+
+        .celebration.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .celebration h2 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .celebration p {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .loki-container {
+            margin: 30px 0;
+            font-size: 100px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .snackbar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4ade80;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            font-size: 18px;
+            font-weight: bold;
+            animation: slideIn 0.5s, slideOut 0.5s 2.5s;
+            z-index: 1000;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+
+            .question {
+                font-size: 20px;
+                margin-bottom: 20px;
+                min-height: 50px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 16px;
+                width: 100%;
+            }
+
+            .warning {
+                font-size: 16px;
+                margin-top: 15px;
+            }
+
+            .progress {
+                font-size: 14px;
+                margin-top: 20px;
+            }
+
+            .celebration h2 {
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+
+            .celebration p {
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+
+            .loki-container {
+                margin: 20px 0;
+            }
+
+            .snackbar {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                padding: 15px 20px;
+                font-size: 16px;
+            }
+
+            @keyframes slideIn {
+                from {
+                    transform: translateY(-100px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+            }
+
+            @keyframes slideOut {
+                from {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateY(-100px);
+                    opacity: 0;
+                }
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .question {
+                font-size: 18px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 15px;
+            }
+
+            .celebration h2 {
+                font-size: 24px;
+            }
+
+            .celebration p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="question-container" id="questionContainer">
+            <h1>🎯 The Ultimate Job Readiness Survey</h1>
+            <div class="question" id="questionText"></div>
+            <div class="buttons">
+                <button class="yes-btn" id="yesBtn">YES! 💪</button>
+                <button class="no-btn" id="noBtn">No... 😬</button>
+            </div>
+            <div class="warning hidden" id="warningText"></div>
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="celebration" id="celebration">
+            <h2>🎉 CONGRATULATIONS! 🎉</h2>
+            <p>You're absolutely ready for this job!</p>
+            <div class="loki-container">
+                <img src="Gemini_Generated_Image_u7rdlqu7rdlqu7rd.png" alt="Loki believes in you!" style="max-width: 100%; height: auto; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            </div>
+            <p style="font-size: 24px; color: #667eea; font-style: italic;">
+                "I believe in you, and that's a rare thing for me to say!"<br>
+                - Loki, God of Mischief
+            </p>
+            <p style="margin-top: 20px; font-size: 18px;">
+                Now go get that job! 🚀
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Define your questions here - customize based on the job description
+        const questions = [
+            {
+                question: "Are you a JIRA sprint planning master?",
+                noResponse: "LIAR! 🤥 You've been planning Jira sprints for YEARS! I bet you dream in story points! Try again! 😤"
+            },
+            {
+                question: "Do you have passion for games?",
+                noResponse: "Excuse me?! You took Game Design courses! You're basically a gamer hiding in a PM's body! Answer honestly! 🎮"
+            },
+            {
+                question: "Can you coordinate multiple multidisciplinary teams (Design, Art, Dev, UI/UX)?",
+                noResponse: "FALSE! You've herded teams of 25+ people like a coordination shepherd! Stop this fake humility! 🎯"
+            },
+            {
+                question: "Is your English at Advanced level?",
+                noResponse: "Your CV literally says 'Advanced'! Plus you negotiated with international publishers! Stop pretending! 🗣️"
+            },
+            {
+                question: "Can you maintain live roadmaps and documentation like a pro?",
+                noResponse: "Docs ↔ Jira ↔ Miro cross-linking is basically your love language! This is embarrassing, try again! 📊"
+            },
+            {
+                question: "Do you have 2+ years of Project Coordinator/Manager experience?",
+                noResponse: "TWO YEARS?! 😂 You have 7+ YEARS! That's like 2555 days of PM-ing! DO THE MATH and answer correctly! 💼"
+            },
+            {
+                question: "Can you translate decisions into action plans with owners and due dates?",
+                noResponse: "You turn chaos into action plans for breakfast! This is literally what you DO! Stop the act! ✅"
+            },
+            {
+                question: "Can you proactively track blockers and coordinate dependencies?",
+                noResponse: "You spot blockers before they even know they're blockers! It's like your PM spidey-sense! Be honest! 🚧"
+            },
+            {
+                question: "Are you ready to work on a mobile medieval fantasy game?",
+                noResponse: "You passed PlayStation AND Microsoft playtests! You're basically a console whisperer! OF COURSE you are! ⚔️"
+            },
+            {
+                question: "Can you handle build/release checklists and follow-ups?",
+                noResponse: "Checklists tremble when they see you coming! You're the Checklist QUEEN! Stop lying! 📝"
+            },
+            {
+                question: "Have you worked with art teams before?",
+                noResponse: "You literally co-created a skill matrix for an entire Art division! ARTISTS BOW TO YOU! Try again! 🎨"
+            },
+            {
+                question: "Can you create and manage studio pipelines from scratch?",
+                noResponse: "You built pipelines from ABSOLUTE ZERO and grew teams 6→16 people! You're a pipeline wizard! 🏗️"
+            },
+            {
+                question: "Are you ready to join Plarium and crush this role?",
+                noResponse: "Oh please! 🙄 Plarium doesn't know what's about to hit them! You were BORN ready! Say YES! 🚀"
+            }
+        ];
+
+        let currentQuestion = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionText = document.getElementById('questionText');
+        const warningText = document.getElementById('warningText');
+        const progress = document.getElementById('progress');
+        const questionContainer = document.getElementById('questionContainer');
+        const celebration = document.getElementById('celebration');
+
+        function showQuestion() {
+            if (currentQuestion < questions.length) {
+                questionText.textContent = questions[currentQuestion].question;
+                warningText.classList.add('hidden');
+                progress.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            } else {
+                showCelebration();
+            }
+        }
+
+        function showCelebration() {
+            questionContainer.classList.add('hidden');
+            celebration.classList.add('active');
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animation = `confetti-fall ${2 + Math.random() * 2}s linear`;
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+
+        const yesMessages = [
+            "That's what I'm talking about! 🔥",
+            "YASSS! Knew it! 💪",
+            "Obviously! 😎",
+            "No doubt about it! ⭐",
+            "Told you so! 🎯",
+            "Keep crushing it! 🚀",
+            "100% correct! ✨",
+            "You're on fire! 🔥",
+            "Nailed it! 💯",
+            "Perfect answer! 🎉",
+            "That's the spirit! 💪",
+            "Absolutely! 🌟",
+            "Boom! Correct! 💥"
+        ];
+
+        function showSnackbar(message) {
+            const snackbar = document.createElement('div');
+            snackbar.className = 'snackbar';
+            snackbar.textContent = message;
+            document.body.appendChild(snackbar);
+
+            setTimeout(() => {
+                snackbar.remove();
+            }, 3000);
+        }
+
+        yesBtn.addEventListener('click', () => {
+            const randomMessage = yesMessages[Math.floor(Math.random() * yesMessages.length)];
+            showSnackbar(randomMessage);
+
+            currentQuestion++;
+            showQuestion();
+        });
+
+        noBtn.addEventListener('click', () => {
+            warningText.textContent = questions[currentQuestion].noResponse;
+            warningText.classList.remove('hidden');
+
+            // Add shake animation
+            warningText.style.animation = 'none';
+            setTimeout(() => {
+                warningText.style.animation = 'shake 0.5s';
+            }, 10);
+        });
+
+        // Initialize
+        showQuestion();
+    </script>
+</body>
+</html>
